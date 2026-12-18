@@ -29,8 +29,7 @@ private func plane(_ anchor: ARPlaneAnchor) -> [String:Any] {
     default: label = "other"
     }
     let g = anchor.geometry
-    let boundary = (0..<g.boundaryVertexCount).map { i -> [Float] in
-        let v = g.boundaryVertices[i]
+    let boundary = g.boundaryVertices.map { v -> [Float] in
         return [v.x,v.y,v.z]
     }
     return ["id":anchor.identifier.uuidString,"label":label,"transform":matrix(anchor.transform),"boundary":boundary]
