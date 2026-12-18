@@ -1,0 +1,30 @@
+workflows:
+  ios-device:
+    name: LiDAR Survey unsigned iPhone build
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Generate project
+        script: |
+          set -eu
+          command -v xcodegen || HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+          xcodegen generate --spec project.yml
+      - name: Compile for iPhone
+        script: |
+          set -eo pipefail
+          xcodebuild -project LidarSurvey.xcodeproj -scheme LidarSurvey -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build 2>&1 | tee compile.log
+      - name: Package unsigned IPA
+        script: |
+          set -eu
+          app=DerivedData/Build/Products/Release-iphoneos/LidarSurvey.app
+          test -x "$app/LidarSurvey"
+          plutil -lint "$app/Info.plist"
+          mkdir -p Payload
+          ditto "$app" Payload/LidarSurvey.app
+          zip -qry LidarSurvey-unsigned.ipa Payload
+          unzip -tq LidarSurvey-unsigned.ipa
+    artifacts:
+      - LidarSurvey-unsigned.ipa
+      - compile.log
