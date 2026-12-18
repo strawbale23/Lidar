@@ -1,0 +1,26 @@
+name: LidarSurvey
+targets:
+  LidarSurvey:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [ContentView.swift, Recorder.swift, SurveyApp.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.zendsign.LidarSurvey
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSCameraUsageDescription: "Record survey imagery and depth for local 3D reconstruction."
+        INFOPLIST_KEY_UIFileSharingEnabled: YES
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+
+        MARKETING_VERSION: "0.4.1"
+        CURRENT_PROJECT_VERSION: "41"
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  LidarSurvey:
+    build:
+      targets:
+        LidarSurvey: all
